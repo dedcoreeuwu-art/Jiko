@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perfil estilo carrd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f0f10;
+      --panel:#1a1b1e;
+      --panel-2:#2a2b2f;
+      --ink:#e8e8e8;
+      --muted:#b7b7b9;
+      --accent:#7f7fff;
+      --line:#3a3b40;
+      --shadow:0 14px 30px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.3);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; 
+      background:url("https://i.pinimg.com/736x/66/91/83/6691832a01bbba7f6571ddeb0ffc64dc.jpg") no-repeat center center/cover;
+      color:var(--ink); 
+      font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      display:flex; align-items:center; justify-content:center; padding:32px;
+    }
+    .window{
+      width:1100px; max-width:100%; background:var(--panel); border-radius:22px; box-shadow:var(--shadow);
+      overflow:hidden; border:1px solid #26272b; position:relative;
+    }
+    /* top bar */
+    .toolbar{display:flex; align-items:center; gap:8px; padding:14px 16px; background:#15161a; border-bottom:1px solid var(--line)}
+    .tab{display:inline-flex; align-items:center; gap:.5rem; padding:8px 14px; background:#1e1f24; color:#ddd; border-radius:12px; font-weight:600; font-size:14px; box-shadow:inset 0 0 0 1px #2b2c33}
+    .tab.star:before{content:"★"; opacity:.9}
+    .space{flex:1}
+    .traffic{display:flex; gap:8px; margin-left:auto}
+    .dot{width:12px; height:12px; border-radius:50%; background:#6b6d75; box-shadow:inset 0 0 0 1px #3b3c40}
+    .dot:nth-child(1){background:#ff5f57}
+    .dot:nth-child(2){background:#febc2e}
+    .dot:nth-child(3){background:#28c840}
+
+    /* layout */
+    .content{display:grid; grid-template-columns:360px 1fr; gap:16px; padding:16px}
+
+    /* LEFT COLUMN */
+    .card{background:#121316; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+    .profile{display:grid; grid-template-columns:110px 1fr; gap:14px; padding:16px; background:linear-gradient(135deg,#17181c 0%,#121317 100%)}
+    .avatar{width:110px; height:110px; border-radius:14px; object-fit:cover; border:1px solid #2f3035}
+    .stat{font-size:13px; color:var(--muted)}
+    .stat b{color:var(--ink)}
+    .note{margin-top:8px; padding:10px; background:#0f1013; border:1px dashed #3a3b40; border-radius:10px; font-size:13px}
+
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:12px; font-weight:600; border:1px solid var(--line); background:#17181d; color:#e9e9ea; cursor:pointer}
+    .btn:hover{filter:brightness(1.08)}
+
+    /* music */
+    .player{padding:14px}
+    .now{display:flex; gap:12px; align-items:center}
+    .cover{width:260px; height:146px; border-radius:12px; object-fit:cover; border:1px solid #2c2d33}
+    .playrow{display:flex; gap:10px; margin-top:10px}
+
+    table{width:100%; border-collapse:collapse; margin-top:10px; font-size:14px}
+    th,td{text-align:left; padding:10px 8px; border-bottom:1px solid #22232a}
+    th{color:#9fa1a7; font-weight:600}
+    tbody tr:hover{background:#17181e}
+    .index{color:#9fa1a7; width:28px}
+    .len{color:#9fa1a7; text-align:right}
+
+    .statusbar{display:flex; align-items:center; gap:10px; background:#14151a; padding:12px 16px; border-top:1px solid var(--line); color:#d7d7d9; font-size:14px}
+    .progress{height:4px; background:#2a2b31; border-radius:999px; flex:1; position:relative}
+    .progress .bar{position:absolute; left:0; top:0; height:4px; width:0%; background:#cfcfff; border-radius:999px}
+
+    /* RIGHT COLUMN */
+    .banner{position:relative; height:180px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line)}
+    .banner img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.05) saturate(.2) brightness(.8)}
+    .links{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;}
+    .links h3{margin:0; font-size:38px; font-weight:800; letter-spacing:1px; color:#fff}
+
+    .columns{display:grid; grid-template-columns:1fr; gap:16px; margin-top:16px}
+    .postcol{display:flex; flex-direction:column; gap:14px}
+    .block{background:#121316; border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px}
+    .block h4{margin:0 0 6px; font-size:14px; color:#d2d2d5}
+    .block p{margin:0; color:#c9c9cc; line-height:1.45}
+
+    .headrow{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:2px}
+    .headrow .block{display:flex; align-items:center; justify-content:center; font-weight:700}
+
+    @media (max-width:920px){
+      .content{grid-template-columns:1fr}
+      .cover{width:100%; height:180px}
+      .links{position:static; margin:12px}
+      .banner{height:220px}
+    }
+  </style>
+</head>
+<body>
+  <div class="window" role="application" aria-label="Perfil estilo carrd">
+    <div class="toolbar">
+      <div class="tab">my blood</div>
+      <div class="tab">coffee</div>
+      <div class="tab star">jumpsuit</div>
+      <div class="tab">bury a friend</div>
+      <div class="space"></div>
+      <div class="traffic" aria-hidden="true">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- LEFT -->
+      <div class="left">
+        <div class="card profile">
+          <img class="avatar" src="https://i.pinimg.com/736x/f8/5b/9c/f85b9cc5dcfa3cf8e58ad6c27c93e8b8.jpg" alt="avatar"/>
+          <div>
+            <div class="stat">user: <b><a href="https://www.instagram.com/cryingclownrat/" target="_blank" style="color:#e8e8e8; text-decoration:none">@cryingclownrat</a></b> • Online now</div>
+            <div class="stat">Status : <b>Playing : Roblox</b></div>
+            <div class="note">
+              ✧ Dibuja dibujos <br>
+              ✧ Le gustan los Twenty One Pilots
+            </div>
+          </div>
+        </div>
+
+        <div class="card player">
+          <div class="now">
+            <img class="cover" src="https://i.pinimg.com/736x/dd/43/51/dd43510fb7c1dffbf37901931c8a02fb.jpg" alt="Capa del álbum"/>
+            <div style="flex:1">
+              <div style="font-weight:700" id="songTitle">my blood</div>
+              <div class="stat" id="songArtist">twenty one pilots</div>
+              <div class="playrow">
+                <button class="btn" id="playBtn" aria-label="Reproducir/Pausar">▶︎ Play</button>
+              </div>
+            </div>
+          </div>
+          <table aria-label="lista de canciones" id="trackTable">
+            <thead>
+              <tr><th class="index">#</th><th>Título</th></tr>
+            </thead>
+            <tbody>
+              <tr data-src="https://open.spotify.com/intl-es/track/5HeKOKc4phmLn8e4I7EkzD?si=8d1d108565be42c5" data-title="my blood" data-artist="twenty one pilots"><td class="index">1.</td><td><a href="#">my blood</a></td></tr>
+              <tr data-src="https://open.spotify.com/intl-es/track/2zmo93xTzKTP0lztR9iy9H?si=7b82d13b5df940a3" data-title="coffee" data-artist="beabadoobee"><td class="index">2.</td><td><a href="#">coffee</a></td></tr>
+              <tr data-src="https://open.spotify.com/intl-es/track/1E1uGhNdBe6Dddbgs2KqtZ?si=ec85700bf9c44e12" data-title="jumpsuit" data-artist="twenty one pilots"><td class="index">3.</td><td><a href="#">jumpsuit</a></td></tr>
+              <tr data-src="https://open.spotify.com/intl-es/track/4SSnFejRGlZikf02HLewEF?si=78e7472176724611" data-title="bury a friend" data-artist="Billie Eilish"><td class="index">4.</td><td><a href="#">bury a friend</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="statusbar">
+          <div>Actividad: Escuchando — <b id="nowTitle">my blood</b> by <span id="nowArtist">twenty one pilots</span></div>
+          <div class="progress" id="progress"><div class="bar" id="bar"></div></div>
+          <div class="stat" id="time">0:00</div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right">
+        <div class="banner">
+          <img src="https://i.pinimg.com/736x/66/91/83/6691832a01bbba7f6571ddeb0ffc64dc.jpg" alt="fondo"/>
+          <div class="links">
+            <h3>Happy Birthday Jiko! ♡</h3>
+          </div>
+        </div>
+
+        <div class="headrow">
+          <div class="block">✉️ yuno gasai *</div>
+          <div class="block">Intereses</div>
+        </div>
+
+        <div class="columns">
+          <div class="postcol">
+            <div class="block">
+              <h4><a href="https://open.spotify.com/playlist/3Db5B0azjwR6prRWraAmam?si=4f543f0bf6c64e09" target="_blank" style="color:#e8e8e8; text-decoration:none">Twenty One Pilots</a></h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nota: Spotify no permite reproducir directo con audio tag por DRM, se requieren iframes -->
+    <iframe id="spotifyPlayer" style="display:none;" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+  </div>
+
+  <script>
+    const playBtn = document.getElementById("playBtn");
+    const spotifyPlayer = document.getElementById("spotifyPlayer");
+    const nowTitle = document.getElementById("nowTitle");
+    const nowArtist = document.getElementById("nowArtist");
+
+    // reproducir desde tabla
+    document.querySelectorAll("#trackTable tbody tr").forEach((tr)=>{
+      tr.addEventListener("click", ()=>{
+        const link = tr.dataset.src;
+        const title = tr.dataset.title;
+        const artist = tr.dataset.artist;
+        nowTitle.textContent = title;
+        nowArtist.textContent = artist;
+        spotifyPlayer.src = "https://open.spotify.com/embed/track/" + link.split("/track/")[1].split("?")[0];
+      });
+    });
+
+    playBtn.addEventListener("click", ()=>{
+      if(spotifyPlayer.style.display==="none"){
+        spotifyPlayer.style.display="block";
+      }else{
+        spotifyPlayer.style.display="none";
+      }
+    });
+  </script>
+</body>
+</html>
